@@ -146,6 +146,7 @@ function cookie_roz_settings_page() {
 						<th scope="row">Z-index Modul</th>
 						<td>
 							<input type="number" name="cookie_roz_options[cookie_z_index]" value="<?php echo esc_attr($options['cookie_z_index']); ?>" class="small-text">
+							<p class="description">Valoarea z-index determină dacă modulul apare peste un popup sau sub alte elemente (ex: footer). Setează o valoare corectă astfel încât să fie vizibil și accesibil pe site-ul tău.</p>
 						</td>
 					</tr>
 					<tr>
@@ -209,17 +210,17 @@ function cookie_roz_settings_page() {
 							<fieldset>
 								<?php
 								$events = [
-										'track_view_item_list'      => 'View Item List (Pagini categorie/magazin)',
-										'track_select_item'         => 'Select Item (Click pe produs in lista)',
-										'track_view_item'           => 'View Item (Pagina produs)',
-										'track_add_to_cart'         => 'Add to Cart',
-										'track_remove_from_cart'    => 'Remove from Cart',
-										'track_view_cart'           => 'View Cart',
-										'track_begin_checkout'      => 'Begin Checkout',
-										'track_start_checkout_form' => 'Start Checkout Form (Focus in campuri)',
-										'track_add_shipping_info'   => 'Add Shipping Info',
-										'track_add_payment_info'    => 'Add Payment Info',
-										'track_purchase'            => 'Purchase',
+										'track_view_item_list'      => 'View Item List (Pagini categorie/magazin) <code>[view_item_list]</code>',
+										'track_select_item'         => 'Select Item (Click pe produs in lista) <code>[select_item]</code>',
+										'track_view_item'           => 'View Item (Pagina produs) <code>[view_item]</code>',
+										'track_add_to_cart'         => 'Add to Cart <code>[add_to_cart]</code>',
+										'track_remove_from_cart'    => 'Remove from Cart <code>[remove_from_cart]</code>',
+										'track_view_cart'           => 'View Cart <code>[view_cart]</code>',
+										'track_begin_checkout'      => 'Begin Checkout <code>[begin_checkout]</code>',
+										'track_start_checkout_form' => 'Start Checkout Form (Focus in campuri) <code>[start_checkout_form]</code>',
+										'track_add_shipping_info'   => 'Add Shipping Info <code>[add_shipping_info]</code>',
+										'track_add_payment_info'    => 'Add Payment Info <code>[add_payment_info]</code>',
+										'track_purchase'            => 'Purchase <code>[purchase]</code>',
 								];
 								foreach ($events as $key => $label) {
 									echo '<label style="display:block; margin-bottom:5px;">';

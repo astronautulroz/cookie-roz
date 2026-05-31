@@ -2,6 +2,14 @@
 
 Toate schimbările notabile pentru proiectul Cookie Roz vor fi documentate în acest fișier.
 
+## [1.2.2] - 2026-05-31
+### Modificat
+- S-au adăugat cheile de evenimente Google Analytics lângă etichetele din secțiunea "Evenimente de Trackuit" pentru o configurare mai ușoară.
+
+## [1.2.1] - 2026-05-31
+### Adăugat
+- Text informativ sub setarea de z-index pentru a ghida utilizatorul în alegerea unei valori corecte.
+
 ## [1.2.0] - 2026-05-31
 ### Adăugat
 - Posibilitatea de a activa/dezactiva log-urile din consola browserului printr-o setare în admin.

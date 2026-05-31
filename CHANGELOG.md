@@ -2,6 +2,14 @@
 
 Toate schimbările notabile pentru proiectul Cookie Roz vor fi documentate în acest fișier.
 
+## [1.2.0] - 2026-05-31
+### Adăugat
+- Posibilitatea de a activa/dezactiva log-urile din consola browserului printr-o setare în admin.
+
+### Modificat
+- Actualizat exemplul de cod de conversii pentru a respecta setarea "Debug Console".
+- Îmbunătățit funcția de tracking pentru a condiționa log-urile de starea setării de debug.
+
 ## [1.1.0] - 2026-05-31
 ### Adăugat
 - Opțiune în setări pentru a afișa/ascunde textul de suport "Dezvoltat de Astronautul Roz".

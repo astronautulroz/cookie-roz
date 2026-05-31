@@ -294,14 +294,20 @@ setTimeout(function(){
                 });
 
                 // Verificare
-                console.log('Meta Pixel: ' + obj[k] + ' apasat');
+                if (window.cookieRozSettings && window.cookieRozSettings.debug) {
+                    console.log('Meta Pixel: ' + obj[k] + ' apasat');
+                }
             } else {
-                console.warn('Meta Pixel (fbq) nu este disponibil');
+                if (window.cookieRozSettings && window.cookieRozSettings.debug) {
+                    console.warn('Meta Pixel (fbq) nu este disponibil');
+                }
             }
 
 
             //Verificare
-            console.log(obj[k] + ' apasat');
+            if (window.cookieRozSettings && window.cookieRozSettings.debug) {
+                console.log(obj[k] + ' apasat');
+            }
         });
     });
 

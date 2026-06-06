@@ -3,7 +3,7 @@
  * Plugin Name: Cookie Roz
  * Plugin URI: https://astronautulroz.ro/
  * Description: Modul complet pentru Cookie Consent si Tracking WooCommerce (Google Analytics, GTM, Meta Pixel).
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: Astronautul Roz
  * Author URI: https://astronautulroz.ro/
  * Text Domain: cookie-roz
@@ -22,6 +22,7 @@ function cookie_roz_default_options() {
 			'cookie_reject_button_text' => 'Refuz',
 			'cookie_link'        => '/politica-de-confidentialitate',
 			'cookie_z_index'     => '9999',
+			'cookie_svg_top'     => '0',
 
 		// Tracking General Settings
 			'enable_tracking'    => '1',
@@ -147,6 +148,13 @@ function cookie_roz_settings_page() {
 						<td>
 							<input type="number" name="cookie_roz_options[cookie_z_index]" value="<?php echo esc_attr($options['cookie_z_index']); ?>" class="small-text">
 							<p class="description">Valoarea z-index determină dacă modulul apare peste un popup sau sub alte elemente (ex: footer). Setează o valoare corectă astfel încât să fie vizibil și accesibil pe site-ul tău.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Pozitie Top SVG (px)</th>
+						<td>
+							<input type="number" name="cookie_roz_options[cookie_svg_top]" value="<?php echo esc_attr($options['cookie_svg_top']); ?>" class="small-text">
+							<p class="description">Ajustează poziția pe verticală a pictogramei (SVG) în banner. Valoarea este în pixeli. 0 este valoarea implicită.</p>
 						</td>
 					</tr>
 					<tr>
@@ -362,12 +370,17 @@ function cookie_roz_consent_init() {
         }
 
         function setCookieRoz(name, value, options = {}) {
-            options = { path: '/', ...options };
+            options = { path: '/', SameSite: 'Lax', ...options };
             if (options.expires instanceof Date) options.expires = options.expires.toUTCString();
             else if (typeof options.expires === 'number') {
                 var d = new Date(); d.setTime(d.getTime() + (options.expires*24*60*60*1000));
                 options.expires = d.toUTCString();
             }
+
+            if (location.protocol === 'https:') {
+                options.Secure = true;
+            }
+
             let updatedCookie = encodeURIComponent(name) + "=" + encodeURIComponent(value);
             for (let optionKey in options) {
                 updatedCookie += "; " + optionKey;
@@ -800,16 +813,16 @@ function cookie_roz_render_banner() {
 						<p><?php echo esc_html($options['cookie_text']); ?> <a href="<?php echo esc_url($options['cookie_link']); ?>" target="_blank" rel="noopener">Politica cookies</a></p>
 					</div>
 
-			</div>
-			<div id="accept" onclick="acceptRozCookies()" class="button-roz"><?php echo esc_html($options['cookie_button_text']); ?></div>
-			<div id="decline" onclick="declineRozCookies()" class="button-roz"><?php echo esc_html($options['cookie_reject_button_text']); ?></div>
+				</div>
+				<div id="accept" onclick="acceptRozCookies()" class="button-roz"><?php echo esc_html($options['cookie_button_text']); ?></div>
+				<div id="decline" onclick="declineRozCookies()" class="button-roz"><?php echo esc_html($options['cookie_reject_button_text']); ?></div>
 
-			<?php if ($options['show_support_text'] === '1') : ?>
-				<p class="link-astronautul-roz" style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;">
-					<em>Dezvoltat de Astronautul Roz. Pentru suport vizitati <a href="https://astronautulroz.ro/" target="_blank" rel="noopener">astronautulroz.ro</a>.</em>
-				</p>
-			<?php endif; ?>
-		</div>
+				<?php if ($options['show_support_text'] === '1') : ?>
+					<p class="link-astronautul-roz" style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;">
+						<em>Dezvoltat de Astronautul Roz. Pentru suport vizitati <a href="https://astronautulroz.ro/" target="_blank" rel="noopener">astronautulroz.ro</a>.</em>
+					</p>
+				<?php endif; ?>
+			</div>
 		</div>
 	</div>
 
@@ -825,7 +838,7 @@ function cookie_roz_render_banner() {
             display: none; opacity: 0; position: fixed; transition: .3s ease all;
             z-index: <?php echo esc_attr($options['cookie_z_index']); ?>;
             width: calc(100% - 20px); margin: 15px; border-radius: 10px; padding: 10px;
-            max-width: 50px; bottom: 0; left: 0;
+            max-width: 50px; bottom: <?php echo esc_attr($options['cookie_svg_top']); ?>px; left: 0;
         }
         .cookie-consent-set svg{ cursor: pointer; }
         .cookie-consent-set-dropdown{
@@ -844,6 +857,7 @@ function cookie_roz_render_banner() {
         }
         .cookie-astronautul-roz #accept{ background-color: #000; color: #fff; }
         .cookie-astronautul-roz #decline{ background-color: #fff; color: #000; border: 1px solid #000; }
+        .cookie-consent-astronautul-roz .flex-data svg { position: relative; top: <?php echo esc_attr($options['cookie_svg_top']); ?>px; }
         .cookie-consent-astronautul-roz p{ font-size: 12px; margin-bottom: 20px; line-height: 1.5; }
         .cookie-consent-astronautul-roz a{ color: #333; text-decoration: none; font-weight: 700; }
         .cookie-consent-astronautul-roz .flex-data, .cookie-consent-set-dropdown .flex-data{ display: inline-grid; grid-template-columns: 40px 1fr; grid-gap: 10px; align-items: center; }
@@ -860,7 +874,10 @@ function cookie_roz_render_banner() {
             allConsentGranted();
             setCookieRoz('astronautul_roz_consent', 'granted', {expires: 365, path: '/'});
             var setBtn = document.querySelector('.cookie-consent-set');
-            if (setBtn) setBtn.classList.add('show-astronautul-roz');
+            if (setBtn) {
+                setBtn.style.display = 'block';
+                setTimeout(function(){ setBtn.classList.add('show-astronautul-roz'); }, 100);
+            }
         }
         function declineRozCookies() {
             var consent = document.querySelector('.cookie-consent-astronautul-roz');
@@ -870,7 +887,10 @@ function cookie_roz_render_banner() {
             allConsentDenied('update');
             setCookieRoz('astronautul_roz_consent', 'denied', {expires: 365, path: '/'});
             var setBtn = document.querySelector('.cookie-consent-set');
-            if (setBtn) setBtn.classList.add('show-astronautul-roz');
+            if (setBtn) {
+                setBtn.style.display = 'block';
+                setTimeout(function(){ setBtn.classList.add('show-astronautul-roz'); }, 100);
+            }
         }
         function toggleCookieDropdown(){
             var el = document.querySelector('.cookie-consent-set-dropdown');
@@ -881,10 +901,16 @@ function cookie_roz_render_banner() {
                 var astronautul_roz_consent = getCookieRoz('astronautul_roz_consent');
                 if (astronautul_roz_consent === undefined) {
                     var consent = document.querySelector('.cookie-consent-astronautul-roz');
-                    if (consent) consent.classList.add('show-astronautul-roz');
+                    if (consent) {
+                        consent.style.display = 'block';
+                        setTimeout(function(){ consent.classList.add('show-astronautul-roz'); }, 100);
+                    }
                 } else {
                     var setBtn = document.querySelector('.cookie-consent-set');
-                    if (setBtn) setBtn.classList.add('show-astronautul-roz');
+                    if (setBtn) {
+                        setBtn.style.display = 'block';
+                        setTimeout(function(){ setBtn.classList.add('show-astronautul-roz'); }, 100);
+                    }
                 }
             } catch(e) {}
         })();

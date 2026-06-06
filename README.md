@@ -6,8 +6,9 @@
 
 ### 1. Gestionare Consimțământ (Cookie Consent)
 - **Banner Personalizabil:** Mesaj de consimțământ, butoane de accept/refuz și link către politica de cookies.
+- **Ajustare Vizuală:** Opțiuni pentru z-index și poziționarea verticală a pictogramei SVG (top position).
 - **Google Consent Mode v2:** Implementare automată a cerințelor Google (martie 2024) pentru ad_storage, analytics_storage etc.
-- **Persistent:** Memorează alegerea utilizatorului pentru o perioadă configurabilă.
+- **Persistent și Securizat:** Memorează alegerea utilizatorului folosind atribute moderne (`SameSite=Lax`, `Secure` pe HTTPS).
 
 ### 2. Tracking E-commerce (WooCommerce)
 - **Integrare Nativă:** Monitorizează automat evenimentele critice din fluxul de cumpărare:

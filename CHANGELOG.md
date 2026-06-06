@@ -2,6 +2,15 @@
 
 Toate schimbările notabile pentru proiectul Cookie Roz vor fi documentate în acest fișier.
 
+## [1.3.0] - 2026-06-06
+### Adăugat
+- Opțiune nouă "Pozitie Top SVG (px)" în setările generale pentru a ajusta poziția verticală a pictogramei SVG din banner și a butonului de setări.
+
+### Modificat
+- Îmbunătățit persistența cookie-ului de consimțământ prin adăugarea atributelor `SameSite=Lax` și `Secure` (pentru HTTPS).
+- Asigurat utilizarea consecventă a `path=/` pentru toate cookie-urile setate de modul.
+- Optimizat logica de afișare a bannerului și a butonului de setări pentru a preveni problemele de vizibilitate în timpul animațiilor.
+
 ## [1.2.2] - 2026-05-31
 ### Modificat
 - S-au adăugat cheile de evenimente Google Analytics lângă etichetele din secțiunea "Evenimente de Trackuit" pentru o configurare mai ușoară.

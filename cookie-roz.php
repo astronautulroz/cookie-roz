@@ -861,7 +861,7 @@ function cookie_roz_render_banner() {
         .cookie-consent-astronautul-roz p{ font-size: 12px; margin-bottom: 20px; line-height: 1.5; }
         .cookie-consent-astronautul-roz a{ color: #333; text-decoration: none; font-weight: 700; }
         .cookie-consent-astronautul-roz .flex-data, .cookie-consent-set-dropdown .flex-data{ display: inline-grid; grid-template-columns: 40px 1fr; grid-gap: 10px; align-items: center; }
-        .hidden{ display: none; }
+        .cookie-consent-set-dropdown .hidden{ display: none; }
         .link-astronautul-roz{ display: block; text-align: center; font-size: 10px; color: #999; text-decoration: none; margin-top: 7px; }
 	</style>
 
